@@ -1,0 +1,123 @@
+<div class="id-scene" data-id-scene>
+  <div class="id-rig" data-id-rig>
+    <span class="id-strap" aria-hidden="true"></span>
+    <button class="id-card" type="button" data-id-button disabled aria-label="Nudge Raiya’s ID card">
+      <span class="id-clip" aria-hidden="true"></span>
+      <span class="eyebrow text-[#4b6243]">Portfolio pass</span>
+      <span class="id-flower" aria-hidden="true">✿</span>
+      <span class="font-display text-4xl leading-none tracking-tight">Raiya</span>
+      <span class="text-xs font-medium text-muted">Design &amp; code</span>
+    </button>
+  </div>
+  <p class="id-instruction" aria-hidden="true">Nudge the card <span>↗</span></p>
+</div>
+
+<script>
+  import { gsap } from 'gsap';
+
+  const scene = document.querySelector('[data-id-scene]');
+  const rig = scene?.querySelector<HTMLElement>('[data-id-rig]');
+  const button = scene?.querySelector<HTMLButtonElement>('[data-id-button]');
+
+  if (rig && button) {
+    const motion = gsap.matchMedia();
+    motion.add('(prefers-reduced-motion: no-preference)', () => {
+      const restingAngle = -8;
+      gsap.set(rig, { rotation: restingAngle });
+
+      // The first tween pushes the pass. The elastic tween swings it back to rest.
+      const swing = gsap.timeline({ paused: true });
+      swing
+        .to(rig, { rotation: 15, duration: 0.24, ease: 'power2.out' })
+        .to(rig, { rotation: restingAngle, duration: 1.15, ease: 'elastic.out(1, 0.42)' });
+
+      const nudge = () => swing.restart();
+      button.disabled = false;
+      button.addEventListener('click', nudge);
+
+      return () => {
+        button.disabled = true;
+        button.removeEventListener('click', nudge);
+      };
+    });
+  }
+</script>
+
+<style>
+  .id-scene {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    min-height: 23.25rem;
+    background: radial-gradient(ellipse at 53% 47%, #ddd0e6, transparent 65%);
+  }
+
+  .id-rig {
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    transform: rotate(-8deg);
+    transform-origin: top center;
+  }
+
+  .id-strap {
+    width: 1.15rem;
+    height: 7rem;
+    border-inline: 2px solid #68517b;
+    background: repeating-linear-gradient(0deg, #7b628e 0 2px, #8d76a0 2px 4px);
+  }
+
+  .id-card {
+    position: relative;
+    display: grid;
+    justify-items: start;
+    gap: 0.45rem;
+    width: 10.25rem;
+    margin-top: -0.4rem;
+    padding: 1.65rem 0.95rem 0.9rem;
+    border: 1px solid #c4d0a7;
+    border-radius: 0.8rem;
+    background: linear-gradient(145deg, #f5f4d9, #d9e8b0);
+    text-align: left;
+    box-shadow: 0 0.8rem 1.5rem rgb(71 50 84 / 20%);
+  }
+
+  .id-card:enabled {
+    cursor: pointer;
+  }
+
+  .id-clip {
+    position: absolute;
+    inset: -0.35rem auto auto 50%;
+    width: 1.4rem;
+    height: 0.9rem;
+    translate: -50% 0;
+    border: 2px solid #5b456d;
+    border-radius: 0.35rem;
+    background: #d6c8de;
+  }
+
+  .id-flower {
+    display: grid;
+    place-items: center;
+    width: 4rem;
+    height: 3.5rem;
+    margin-block: 0.25rem;
+    border-radius: 0.45rem;
+    background: #adbf93;
+    color: #3f563b;
+    font-size: 2.25rem;
+  }
+
+  .id-instruction {
+    position: absolute;
+    right: 1.4rem;
+    bottom: 1.2rem;
+    color: #554464;
+    font-size: 0.8rem;
+  }
+
+  .id-scene:has(button:disabled) .id-instruction {
+    visibility: hidden;
+  }
+</style>

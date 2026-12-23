@@ -1,0 +1,188 @@
+<section class="pond" aria-labelledby="hero-title" data-pond>
+  <img
+    data-pond-image
+    class="pond-image"
+    src="/images/pond.webp"
+    alt=""
+    width="1536"
+    height="1024"
+    fetchpriority="high"
+  />
+  <div class="pond-shade" aria-hidden="true"></div>
+  <div class="pond-clouds" data-pond-clouds aria-hidden="true"></div>
+  <div class="ripple-layer" data-ripple-layer aria-hidden="true"></div>
+
+  <div class="hero-copy">
+    <p class="eyebrow mb-5 text-lime sm:mb-7">Design &amp; code</p>
+    <h1 id="hero-title" class="hero-title">Hi, I’m<br /> <em>Raiya.</em></h1>
+    <p class="mt-6 max-w-[30ch] text-base leading-relaxed text-[#f1f2e8] sm:mt-7 sm:text-lg">
+      I’m making a little corner of the internet for the things I build and the ideas I play with.
+    </p>
+    <a href="#work" class="mt-7 inline-flex min-h-12 items-center gap-3 rounded-full bg-lime px-5 text-sm font-semibold text-ink hover:bg-[#edf4cd] sm:mt-8">
+      Explore my work <span aria-hidden="true">↓</span>
+    </a>
+  </div>
+
+  <button class="ripple-control" type="button" data-ripple-button hidden>
+    <span class="ripple-icon" aria-hidden="true"></span>
+    Make a ripple
+  </button>
+</section>
+
+<script>
+  import { setupClouds } from '../scripts/clouds';
+  import { setupPond } from '../scripts/pond';
+
+  for (const hero of document.querySelectorAll<HTMLElement>('[data-pond]')) {
+    setupPond(hero);
+    setupClouds(hero);
+  }
+</script>
+
+<style>
+  .pond {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    align-items: center;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow: hidden;
+    padding: 7rem max(clamp(1.75rem, 8vw, 8rem), calc((100% - 74rem) / 2)) 5.25rem;
+    background: #15251c;
+    color: #fbf8ee;
+  }
+
+  .pond-image,
+  .pond-clouds,
+  .pond-shade,
+  .ripple-layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .pond-image {
+    inset-block-start: -8%;
+    height: 108%;
+    object-fit: cover;
+    object-position: 62% 49%;
+  }
+
+  .pond-clouds {
+    visibility: hidden;
+  }
+
+  .pond[data-clouds-active] .pond-clouds {
+    visibility: visible;
+    z-index: 0;
+  }
+
+  .pond-shade {
+    background: linear-gradient(90deg, rgb(7 21 13 / 42%), transparent 77%);
+  }
+
+  .hero-copy {
+    position: relative;
+    justify-self: start;
+  }
+
+  .pond[data-clouds-active] .hero-copy > :is(p, h1) {
+    text-shadow: 0 1px 3px #172734, 0 2px 12px rgb(23 39 52 / 70%);
+  }
+
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(4.4rem, 9.1vw, 8.7rem);
+    font-weight: 460;
+    letter-spacing: -0.07em;
+    line-height: 0.87;
+  }
+
+  .hero-title em {
+    color: var(--color-lime);
+    font-weight: 420;
+  }
+
+  .ripple-control {
+    position: absolute;
+    right: clamp(1rem, 3vw, 2.75rem);
+    bottom: clamp(1rem, 3vw, 2.55rem);
+    align-items: center;
+    gap: 0.65rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.85rem;
+    border: 1px solid rgb(248 246 238 / 48%);
+    border-radius: 99px;
+    background: rgb(16 32 23 / 78%);
+    color: #fbf8ee;
+    font-size: 0.78rem;
+    cursor: pointer;
+  }
+
+  .ripple-control:not([hidden]) {
+    display: inline-flex;
+  }
+
+  .ripple-control:hover {
+    background: #304638;
+  }
+
+  .ripple-icon {
+    width: 1.15rem;
+    height: 0.72rem;
+    display: grid;
+    place-items: center;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+  }
+
+  .ripple-icon::after {
+    content: '';
+    width: 0.53rem;
+    height: 0.29rem;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+  }
+
+  /* This span is added by pond.ts, so it needs an unscoped selector. */
+  .ripple-layer :global(.pond-ripple) {
+    position: absolute;
+    width: 19rem;
+    height: 19rem;
+    translate: -50% -50%;
+    border: 2px solid rgb(235 249 215 / 88%);
+    border-radius: 50%;
+    box-shadow: 0 0 0.85rem rgb(220 236 196 / 40%), inset 0 0 0.65rem rgb(220 236 196 / 40%);
+    animation: ripple 1.1s cubic-bezier(0.14, 0.58, 0.34, 1) both;
+  }
+
+  .ripple-layer :global(.pond-ripple)::after {
+    content: '';
+    position: absolute;
+    inset: 14%;
+    border: 2px solid rgb(235 249 215 / 60%);
+    border-radius: inherit;
+  }
+
+  @keyframes ripple {
+    from { scale: 0.08; opacity: 0.95; }
+    to { scale: 1; opacity: 0; }
+  }
+
+  @media (max-width: 40rem) {
+    .pond {
+      padding-bottom: 6rem;
+    }
+
+    .pond-image {
+      object-position: 81% 50%;
+    }
+
+    .pond-shade {
+      background: linear-gradient(0deg, rgb(9 23 15 / 95%) 4%, rgb(9 23 15 / 82%) 36%, transparent 85%);
+    }
+  }
+</style>

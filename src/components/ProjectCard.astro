@@ -1,0 +1,106 @@
+---
+import type { Project } from '../data/projects';
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+---
+
+<article data-reveal>
+  <div class:list={['project-cover', project.cover]}>
+    {project.image ? (
+      <img src={project.image.src} alt={project.image.alt} loading="lazy" />
+    ) : (
+      <div class="cover-art" aria-hidden="true">
+        <span></span>
+        <span></span>
+      </div>
+    )}
+  </div>
+  <div class="mt-5 space-y-2">
+    <p class="eyebrow text-muted">{project.category}</p>
+    <h3 class="font-display text-3xl leading-tight tracking-tight sm:text-4xl">
+      {project.href ? (
+        <a href={project.href} class="hover:underline hover:underline-offset-4">{project.title} <span aria-hidden="true">↗</span></a>
+      ) : project.title}
+    </h3>
+    <p class="max-w-[48ch] leading-relaxed text-muted">{project.description}</p>
+  </div>
+</article>
+
+<style>
+  .project-cover {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1.65;
+    overflow: hidden;
+    border-radius: 1.15rem;
+  }
+
+  .project-cover img {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: cover;
+  }
+
+  .cover-art {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+
+  .cover-art span {
+    position: absolute;
+    inset: 50% auto auto 50%;
+  }
+
+  .paper {
+    background: radial-gradient(ellipse at 26% 8%, #e7ebc9, #c5d1ae 78%);
+  }
+
+  .paper .cover-art span {
+    width: 40%;
+    height: 66%;
+    border-radius: 0.4rem;
+    box-shadow: 0 1rem 2rem rgb(41 58 34 / 22%);
+  }
+
+  .paper .cover-art span:first-child {
+    transform: translate(-69%, -47%) rotate(-15deg);
+    background: #566a4f;
+  }
+
+  .paper .cover-art span:last-child {
+    transform: translate(-34%, -53%) rotate(9deg);
+    border: 1px solid #d2cdb2;
+    background:
+      linear-gradient(145deg, #9ea981, #c9ceaa) 50% 22% / 75% 41% no-repeat,
+      repeating-linear-gradient(#9b9c81 0 1px, transparent 1px 0.55rem) 50% 76% / 75% 24% no-repeat,
+      #f6f1d9;
+  }
+
+  .orbit {
+    background: radial-gradient(ellipse at 72% 58%, #e7d8ef, #c6b3d8 95%);
+  }
+
+  .orbit .cover-art span:first-child {
+    width: 65%;
+    height: 51%;
+    transform: translate(-50%, -50%) rotate(-25deg);
+    border: 1px solid #79618f;
+    border-radius: 50%;
+    box-shadow: 0 0 0 0.7rem rgb(113 88 132 / 9%), 0 0 0 1.4rem rgb(113 88 132 / 8%);
+  }
+
+  .orbit .cover-art span:last-child {
+    width: 27%;
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(circle at 34% 27%, #efe9f4, #b99ecf 44%, #775690 85%);
+    box-shadow: 0.5rem 1rem 1.6rem rgb(72 45 98 / 25%);
+  }
+</style>

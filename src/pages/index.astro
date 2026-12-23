@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PondHero from '../components/PondHero.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import HangingId from '../components/HangingId.astro';
+import { projects } from '../data/projects';
+---
+
+<BaseLayout title="Raiya — Design & Code" description="Raiya’s portfolio of projects and playful web experiments.">
+  <header id="top" class="absolute inset-x-0 top-0 z-1 mx-auto max-w-[90rem] px-3 pt-3 sm:px-10 sm:pt-6 lg:px-14">
+    <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-2xl bg-paper/90 px-4 py-2 sm:gap-x-6 sm:px-6 sm:py-3">
+      <a href="#top" class="inline-flex items-center gap-2 font-display text-2xl font-semibold tracking-tight" aria-label="Raiya, home">
+        <span aria-hidden="true" class="text-[1.35rem] text-[#4e6949]">✿</span>
+        <span>raiya.</span>
+      </a>
+      <nav aria-label="Main" class="flex flex-wrap gap-x-4 gap-y-1 text-sm font-medium sm:gap-x-8">
+        <a href="#work" class="py-2 hover:underline hover:underline-offset-4">Work</a>
+        <a href="#playground" class="py-2 hover:underline hover:underline-offset-4">Playground</a>
+        <a href="#about" class="py-2 hover:underline hover:underline-offset-4">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <PondHero />
+
+    <div class="mx-auto max-w-[76rem] px-5 sm:px-10 lg:px-14">
+      <section id="work" aria-labelledby="work-title" class="pt-20 sm:pt-28">
+        <div data-reveal class="mb-8 flex flex-wrap items-end justify-between gap-4 sm:mb-10">
+          <h2 id="work-title" class="section-title">Selected work<span class="text-[#56714e]">.</span></h2>
+          <p class="max-w-[26ch] text-sm leading-relaxed text-muted sm:text-right">Two sample cards to make room for your first projects.</p>
+        </div>
+        <div class="grid gap-x-6 gap-y-9 md:grid-cols-2">
+          {projects.map((project) => <ProjectCard project={project} />)}
+        </div>
+      </section>
+
+      <section id="playground" aria-labelledby="playground-title" class="pt-20 sm:pt-28">
+        <div class="grid overflow-hidden rounded-[1.75rem] bg-[#eae4f2] md:min-h-[24rem] md:grid-cols-2">
+          <div data-reveal class="self-center p-7 sm:p-12">
+            <h2 id="playground-title" class="section-title">Playground<span class="text-[#725c85]">.</span></h2>
+            <p class="mt-5 max-w-[31ch] leading-relaxed text-[#4d4359]">A place for little experiments in how the web can move.</p>
+          </div>
+          <HangingId />
+        </div>
+      </section>
+
+      <section id="about" aria-labelledby="about-title" class="grid gap-6 pt-20 pb-16 sm:pt-28 sm:pb-24 md:grid-cols-2">
+        <h2 id="about-title" data-reveal class="section-title">About me<span class="text-[#56714e]">.</span></h2>
+        <p data-reveal class="max-w-[36ch] self-end text-lg leading-relaxed text-muted">I’m Raiya. This is where I’ll share what I make, what I’m learning, and the little ideas I want to try next.</p>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="mx-auto max-w-[76rem] px-5 sm:px-10 lg:px-14">
+    <div class="flex flex-wrap items-center justify-between gap-4 border-t border-line py-6 text-sm text-muted">
+      <span><span aria-hidden="true">✿</span> <span class="ml-1">Raiya</span></span>
+      <a href="#top" class="hover:underline hover:underline-offset-4">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</BaseLayout>
+
+<script>
+  import { setupScrollMotion } from '../scripts/scroll-motion';
+
+  setupScrollMotion();
+</script>
